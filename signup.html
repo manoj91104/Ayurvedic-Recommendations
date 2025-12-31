@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Ayurvedic Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body, html {
+            height: 100%;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Prevent scrolling */
+        }
+
+        /* Video Background */
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cover the entire area */
+            z-index: -1; /* Make sure video stays behind content */
+        }
+
+        /* Centered Container */
+        .container {
+            position: relative; /* Needed for absolute positioning of content */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            z-index: 1; /* Ensure content is above the video */
+            color: white; /* White text for contrast */
+            text-align: center;
+            padding: 20px; /* Add some padding */
+        }
+
+        /* Form styles */
+        .form-container {
+            background: rgba(0, 0, 0, 0.7); /* Semi-transparent background for contrast */
+            padding: 20px;
+            border-radius: 8px; /* Rounded corners */
+            width: 300px; /* Set a fixed width */
+        }
+
+        h1 {
+            font-size: 24px; /* Normal font size for the heading */
+            margin-bottom: 20px; /* Spacing below the heading */
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .login-link {
+            margin-top: 10px;
+            color: #fff; /* White color for link */
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Full-Screen Video Background -->
+    <video autoplay muted loop class="video-background">
+        <source src="a2.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="container">
+        <div class="form-container">
+            <h1>Ayurveda</h1>
+            <h1>Sign Up</h1>
+            <input type="text" id="signup-name" placeholder="Full Name" required>
+            <input type="email" id="signup-email" placeholder="Email" required>
+            <input type="password" id="signup-password" placeholder="Password" required>
+            <input type="file" id="signup-pic-input" accept="image/*" style="display: none;">
+            <button onclick="document.getElementById('signup-pic-input').click();">Upload Profile Picture</button>
+            <button id="signup-button">Create Account</button>
+            <div class="login-link">
+                <p>Already have an account? <a href="login.html" style="color: #fff;">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle profile picture upload
+        let profilePic = 'default-profile.png';
+        document.getElementById('signup-pic-input').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    profilePic = e.target.result; // Save uploaded image
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Handle sign-up
+        document.getElementById('signup-button').addEventListener('click', function () {
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+
+            // Store user details in localStorage
+            localStorage.setItem('userName', name);
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userPassword', password);
+            localStorage.setItem('profilePic', profilePic); // Save uploaded picture
+
+            alert('Account created successfully! You can now log in.');
+            window.location.href = 'login.html'; // Redirect to login page
+        });
+    </script>
+
+</body>
+</html>

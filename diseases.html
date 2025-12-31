@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseases List - Ayurvedic Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="index.html" class="back-button">Go Back</a>
+
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="diseases.html">Diseases List</a></li> <!-- Link to Diseases List page -->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Diseases List Section -->
+    <section id="diseases">
+        <h2>Full Diseases List</h2>
+        <ul id="disease-list">
+            <!-- Diseases will be dynamically populated here -->
+        </ul>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Ayurvedic Solutions. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Array of diseases
+        const diseases = [
+            {
+                name: "Arthritis",
+                link: "arthritis.html",
+            },
+            {
+                name: "Diabetes",
+                link: "diabetes.html",
+            },
+            {
+                name: "Hypertension",
+                link: "hypertension.html",
+            },
+            {
+                name: "Asthma",
+                link: "asthma.html",
+            }
+        ];
+
+        // Fetch the diseases and display them on the page
+        document.addEventListener('DOMContentLoaded', function () {
+            displayDiseases(diseases); // Display the full list of diseases
+        });
+
+        // Function to display the diseases on the page
+        function displayDiseases(diseasesList) {
+            const diseaseListElement = document.getElementById('disease-list');
+            diseaseListElement.innerHTML = ''; // Clear the list before adding new items
+
+            diseasesList.forEach(disease => {
+                const listItem = document.createElement('li');
+                const link = document.createElement('a');
+                link.href = disease.link;
+                link.textContent = disease.name;
+                listItem.appendChild(link);
+                diseaseListElement.appendChild(listItem);
+            });
+        }
+        
+    </script>
+</body>
+</html>

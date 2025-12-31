@@ -1,0 +1,152 @@
+/* General styling for the page */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    background-color: #1ddf34;
+    padding: 10px;
+    text-align: center;
+}
+
+header ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+header ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+header ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+#hero {
+    text-align: center;
+    padding: 50px;
+    background-color: #f4f4f4;
+}
+
+#search-bar {
+    padding: 10px;
+    width: 300px;
+    font-size: 16px;
+}
+
+#search-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-left: 10px;
+}
+
+section h2 {
+    text-align: center;
+    margin-top: 30px;
+}
+
+#disease-list {
+    list-style-type: none;
+    padding: 0;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#disease-list li {
+    padding: 10px;
+    background-color: #ecf0f1;
+    margin: 5px 0;
+}
+
+#disease-list li a {
+    text-decoration: none;
+    color: #2c3e50;
+}
+
+
+/* Back button styles */
+.back-button {
+    display: inline-block;
+    margin: 20px; /* Add space around the button */
+    padding: 10px;
+    font-size: 18px; /* Adjust the font size */
+    text-decoration: none; /* Remove underline */
+    color: #007bff; /* Blue color for the arrow */
+    position: relative;
+}
+
+.back-button:hover {
+    color: #0056b3; /* Darker blue on hover */
+}
+
+.back-button::before {
+    content: '←'; /* Unicode left arrow symbol */
+    margin-right: 8px; /* Space between the arrow and the text */
+}
+
+/* Sidebar styling */
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #007bff; /* Matching button color */
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+}
+
+.sidebar a {
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: 25px;
+    color: white; /* White text for sidebar links */
+    display: block;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    color: white;
+}
+
+.sidebar .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+}
+
+.openbtn {
+    font-size: 20px;
+    cursor: pointer;
+    background-color: #007bff; /* Button color */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.openbtn:hover {
+    background-color: #0056b3; /* Hover effect matching sidebar */
+}
+
+/* Sidebar open state */
+.sidebar-open {
+    width: 250px; /* Sidebar width when opened */
+}
+
+/* Main content shift when sidebar is opened */
+#main-content {
+    transition: margin-left 0.5s;
+    padding: 16px;
+}

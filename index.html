@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayurvedic Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+         body {
+            margin: 0;
+            padding: 0;
+            background-image: url('home.jpg'); /* Add your image path here */
+            background-size: cover; /* Ensure the background image covers the entire page */
+            background-position: center; /* Center the background image */
+            background-attachment: fixed; /* Make the background fixed while scrolling */
+            font-family: Arial, sans-serif;
+        }
+        /* Styles for the profile picture */
+        .profile-pic-container {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%; /* Makes the image circular */
+            cursor: pointer;
+        }
+
+        /* Hamburger menu button */
+        .hamburger-menu {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #111;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+        }
+
+        .sidebar a {
+            padding: 10px 15px;
+            text-decoration: none;
+            font-size: 18px;
+            color: white;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+            color: white;
+        }
+
+        .login-signup-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .login-signup-button, .logout-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .login-signup-button:hover, .logout-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hamburger Menu (three lines button) -->
+    <div class="hamburger-menu" onclick="openSidebar()">&#9776;</div>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebar">
+        <a href="javascript:void(0)" class="close-btn" onclick="closeSidebar()">&times;</a>
+        <a href="settings.html">Settings</a>
+        <a href="healthy-tips.html">Healthy Tips</a>
+        <a href="ayurvedic-recommendations.html">Ayurvedic Recommendations</a>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="diseases.html">Diseases List</a></li> 
+                <li id="login-logout-button"></li> <!-- Login or Logout button will be dynamically updated here -->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Profile Picture (link to the profile.html) -->
+    <div class="profile-pic-container">
+        <a href="profile.html"><img src="default-profile.png" alt="Profile Picture" class="profile-pic"></a>
+    </div>
+
+    <div id="main-content">
+        <!-- This section will change based on login status -->
+    </div>
+
+   
+
+    <!-- JavaScript -->
+    <script>
+        // Open the sidebar
+        function openSidebar() {
+            document.getElementById("sidebar").style.width = "250px";
+        }
+
+        // Close the sidebar
+        function closeSidebar() {
+            document.getElementById("sidebar").style.width = "0";
+        }
+
+        // Check if the user is logged in
+        document.addEventListener('DOMContentLoaded', function () {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+            if (isLoggedIn) {
+                const profilePic = localStorage.getItem('profilePic') || 'default-profile.png'; // Default image if none
+                document.querySelector('.profile-pic').src = profilePic;
+                showMainContent();
+                showLogoutButton();
+            } else {
+                showLoginSignup();
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Handle profile picture upload
+
+        // Function to show main content (disease list, etc.)
+        function showMainContent() {
+            const mainContent = `
+                <section id="hero">
+                    <div class="hero-container">
+                        <h1>Ayurvedic Recommended Solutions for All Diseases</h1>
+                        <p>Discover natural remedies and treatments for common diseases</p>
+
+                        <!-- Search Bar and Search Button -->
+                        <input type="text" id="search-bar" placeholder="Search for a disease...">
+                        <button id="search-button">Search</button>
+                    </div>
+                </section>
+
+                <section id="diseases">
+                    <h2>Diseases List</h2>
+                    <ul id="disease-list">
+                        <!-- Random diseases will be dynamically populated here -->
+                    </ul>
+                </section>
+            `;
+            document.getElementById('main-content').innerHTML = mainContent;
+            displayRandomDiseases(); // Display random diseases
+            addSearchFunctionality(); // Add search functionality with 'Enter' key support
+        }
+
+        // Function to show login and signup options
+        function showLoginSignup() {
+            const loginSignupContent = `
+                <div class="login-signup-container">
+                    <h2>Please Log In or Sign Up</h2>
+                    <input type="file" id="profile-pic-input" accept="image/*" style="display: none;">
+                    <button class="login-signup-button" onclick="redirectToLogin()">Sign In</button>
+                    <button class="login-signup-button" onclick="redirectToSignup()">Sign Up</button>
+                    <button class="login-signup-button" onclick="document.getElementById('profile-pic-input').click();">Upload Profile Picture</button>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = loginSignupContent;
+
+            // Show login button in the navigation bar
+            document.getElementById('login-logout-button').innerHTML = `
+                <a href="login.html" class="login-signup-button">Login</a>
+            `;
+        }
+
+        // Function to show the logout button when logged in
+        function showLogoutButton() {
+            document.getElementById('login-logout-button').innerHTML = `
+                <button class="logout-button" onclick="logout()">Logout</button>
+            `;
+        }
+
+        // Function to logout the user
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('profilePic'); // Remove profile picture on logout
+            alert('You have successfully logged out.');
+            window.location.href = 'index.html'; // Redirect to the homepage
+        }
+
+        // Function to redirect to login page
+        function redirectToLogin() {
+            window.location.href = "login.html"; // Redirect to the login page
+        }
+
+        // Function to redirect to signup page
+        function redirectToSignup() {
+            window.location.href = "signup.html"; // Redirect to the signup page
+        }
+
+        // Function to fetch and display random diseases
+        function displayRandomDiseases() {
+            const diseases = [
+                { name: "Arthritis", link: "arthritis.html" },
+                { name: "Diabetes", link: "diabetes.html" },
+                { name: "Hypertension", link: "hypertension.html" },
+                { name: "Asthma", link: "asthma.html" },
+                { name: "Cold", link: "cold.html" },
+                { name: "Flu", link: "flu.html" },
+                { name: "Headache", link: "headache.html" }
+            ];
+
+            const shuffled = diseases.sort(() => 0.5 - Math.random());
+            const selected = shuffled.slice(0, 3); // Display 3 random diseases
+
+            const diseaseListElement = document.getElementById('disease-list');
+            diseaseListElement.innerHTML = ''; // Clear the list before adding new items
+
+            selected.forEach(disease => {
+                const listItem = document.createElement('li');
+                const link = document.createElement('a');
+                link.href = disease.link;
+                link.textContent = disease.name;
+                listItem.appendChild(link);
+                diseaseListElement.appendChild(listItem);
+            });
+        }
+
+        // Attach search functionality, including search on "Enter" key press
+        function addSearchFunctionality() {
+            // Search button click event
+            document.getElementById('search-button').addEventListener('click', search);
+
+            // Trigger search on "Enter" key press
+            document.getElementById('search-bar').addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') {
+                    search();
+                }
+            });
+        }
+
+        // Function to search and filter diseases based on user input
+        function search() {
+            const query = document.getElementById('search-bar').value.toLowerCase();
+            const filteredDiseases = [
+                { name: "Arthritis", link: "arthritis.html" },
+                { name: "Diabetes", link: "diabetes.html" },
+                { name: "Hypertension", link: "hypertension.html" },
+                { name: "Asthma", link: "asthma.html" },
+                { name: "Cold", link: "cold.html" },
+                { name: "Flu", link: "flu.html" },
+                { name: "Headache", link: "headache.html" }
+            ].filter(disease => disease.name.toLowerCase().includes(query));
+
+            // Display only the diseases that match the search query
+            displayFilteredDiseases(filteredDiseases);
+        }
+
+        // Function to display filtered diseases
+        function displayFilteredDiseases(diseases) {
+            const diseaseListElement = document.getElementById('disease-list');
+            diseaseListElement.innerHTML = ''; // Clear the list before adding new items
+
+            if (diseases.length === 0) {
+                diseaseListElement.innerHTML = '<li>No diseases found</li>'; // Display message if no diseases match
+            } else {
+                diseases.forEach(disease => {
+                    const listItem = document.createElement('li');
+                    const link = document.createElement('a');
+                    link.href = disease.link;
+                    link.textContent = disease.name;
+                    listItem.appendChild(link);
+                    diseaseListElement.appendChild(listItem);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
